@@ -1,0 +1,265 @@
+<!doctype html>
+<html>
+  <head>
+    <title>For My Love Sumina ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to right, #ff6a88, #ff99ac);
+        font-family: "Segoe UI", sans-serif;
+        text-align: center;
+        color: white;
+      }
+
+      h1 {
+        margin-top: 60px;
+        font-size: 45px;
+        animation: glow 2s infinite alternate;
+      }
+
+      #message {
+        width: 80%;
+        margin: auto;
+        font-size: 20px;
+        line-height: 1.8;
+        margin-top: 30px;
+        min-height: 150px;
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 14px 35px;
+        font-size: 18px;
+        background: white;
+        color: #ff4e50;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: pink;
+        color: red;
+      }
+
+      /* VIDEO SECTION */
+      .video-container {
+        margin-top: 50px;
+        opacity: 0;
+        transition: opacity 2s ease;
+      }
+
+      .video-container.show {
+        opacity: 1;
+      }
+
+      video {
+        width: 80%;
+        max-width: 600px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      /* GALLERY */
+      .gallery {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        transition:
+          transform 0.4s ease,
+          opacity 1s ease;
+        opacity: 0;
+      }
+
+      .gallery img.show {
+        opacity: 1;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+      }
+
+      .heart {
+        position: fixed;
+        color: red;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          bottom: -50px;
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          bottom: 100%;
+          opacity: 0;
+        }
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #fff;
+        }
+        to {
+          text-shadow:
+            0 0 25px #fff,
+            0 0 40px #ff4e50;
+        }
+      }
+
+      .final {
+        font-size: 28px;
+        margin-top: 50px;
+        margin-bottom: 50px;
+        animation: glow 1.5s infinite alternate;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Happy Valentine’s Day, My Beautiful Sumina ❤️</h1>
+
+    <div id="message">Click below my love 💌</div>
+
+    <button onclick="startLove()">Read My Heart 💖</button>
+
+    <!-- 🎥 VIDEO SECTION -->
+    <div class="video-container" id="videoSection">
+      <h2>Love You My Valentine🎬💋💋❤️</h2>
+      <video id="loveVideo" autoplay muted loop playsinline>
+        <source src="love.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- 📸 GALLERY -->
+    <div class="gallery">
+      <img src="img1.jpeg" />
+      <img src="img2.jpeg" />
+      <img src="img3.jpeg" />
+      <img src="img4.jpeg" />
+      <img src="img5.jpeg" />
+      <img src="img6.jpeg" />
+      <img src="img7.jpeg" />
+      <img src="img8.jpeg" />
+      <img src="img9.jpeg" />
+      <img src="img10.jpeg" />
+      <img src="img11.jpeg" />
+      <img src="img12.jpeg" />
+      <img src="img13.jpeg" />
+    </div>
+
+    <script>
+      const loveLetter = `
+        My Dearest Sumina Babe❤️❤️❤️
+
+Every time I look at our pictures, I realize how lucky I am.
+Lucky to love you.
+Lucky to be loved by you.
+Lucky to call you mine.
+
+That forehead kiss picture?
+That wasn’t just a moment.
+That was me silently promising to protect you,
+to respect you,
+and to cherish you forever.❤️❤️
+
+Even when we are far,
+even when life gets busy,
+even when days feel heavy —
+thinking about you brings me peace.❤️
+
+Your smile is my comfort.
+Your laugh is my favorite sound.
+Your eyes are where I see my future.❤️
+
+I don’t just love you for how you look.
+I love your heart.
+Your kindness.
+Your softness.
+Your strength.
+The way you care.
+The way you understand me without words.❤️❤️
+
+Five hours talking to you feels like five minutes.
+A lifetime with you still won’t be enough.❤️❤️
+
+No matter what happens in life,
+no matter how much we grow,
+I promise I will always choose you.
+Again and again.
+Every single day.❤️
+
+Happy Valentine’s Day, my love.
+You are my today,
+my tomorrow,
+and my forever. Love you always until we are grey and old and beyong that too till the end of my life ❤️❤️ ❤️❤️
+
+`;
+
+      function startLove() {
+        document.getElementById("message").innerHTML = "";
+        typeWriter(loveLetter, 0);
+        createHearts();
+        showImages();
+        showVideo();
+        setTimeout(showFinal, 18000);
+      }
+
+      function typeWriter(text, i) {
+        if (i < text.length) {
+          document.getElementById("message").innerHTML += text.charAt(i);
+          setTimeout(function () {
+            typeWriter(text, i + 1);
+          }, 20);
+        }
+      }
+
+      function createHearts() {
+        for (let i = 0; i < 60; i++) {
+          let heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = Math.random() * 4 + 3 + "s";
+          document.body.appendChild(heart);
+        }
+      }
+
+      function showImages() {
+        const images = document.querySelectorAll(".gallery img");
+        images.forEach((img, index) => {
+          setTimeout(() => {
+            img.classList.add("show");
+          }, index * 500);
+        });
+      }
+
+      function showVideo() {
+        document.getElementById("videoSection").classList.add("show");
+      }
+
+      function showFinal() {
+        const final = document.createElement("div");
+        final.classList.add("final");
+        final.innerHTML = "I Love You Forever, Sumina 💍❤️";
+        document.body.appendChild(final);
+      }
+    </script>
+  </body>
+</html>
